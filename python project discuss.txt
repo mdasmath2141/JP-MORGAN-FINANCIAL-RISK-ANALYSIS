@@ -1,0 +1,257 @@
+PANDAS Used for:
+Data cleaning
+Data manipulation
+Reading Excel/CSV files
+Grouping and analyzing data
+
+NUMPY Used for:
+Numerical operations
+Mathematical calculations
+Array operations
+j
+MATPLOTLIB Used for:
+Data visualization
+Creating graphs and charts
+
+SEABORN Used for:
+Advanced statistical visualization
+Attractive charts
+
+T-TEST Used for:
+Hypothesis testing
+Statistical comparison between groups
+
+Z-SCORE Used for:
+Anomaly detection
+Outlier detection
+
+WARNING Used to:
+Hide unnecessary warning messages
+Keep notebook output clean
+
+errors='coerce' means
+If any invalid value exists, convert it into NaN instead of giving an error.
+
+1. df.fillna() 
+Purpose:
+Used to replace missing values (NaN) in the dataset.
+
+2. method='ffill'  Meaning
+ffill = Forward Fill
+It copies the previous row’s value into the missing row.
+
+
+plt.grid():
+is used to display grid lines on a graph in Matplotlib
+Why We Use plt.grid(True)
+It helps:
+Read values accurately
+Improve graph readability
+Compare trends more easily
+Make visualizations look professional
+
+
+What is Volatility?
+
+Volatility means:
+How much values change or fluctuate over time.
+In banking:
+High volatility = unstable balance
+Low volatility = stable balance
+
+
+
+3. .std()
+Purpose
+Calculates Standard Deviation.
+Standard deviation measures:
+How spread out values are from the average.
+
+Why High Volatility Matters
+High balance volatility may indicate:
+Risky financial behavior
+Fraudulent activity
+Unstable customer spending
+Business cash movement
+
+Why use .std() in this project?
+
+.std() calculates the standard deviation, which measures how much account balances fluctuate over time. It helps identify financially unstable or high-risk customers.
+std() = Measure of data fluctuation or volatility
+
+
+Why use Z-score in this project?
+Z-score is used for anomaly detection. It measures how far a transaction amount is from the average transaction value and helps identify suspicious or abnormal transactions.
+Why Use Z-Score?
+In finance:
+Most transactions are normal
+Very large transactions are suspicious
+
+np.abs()
+Converts negative values into positive.
+Example:
+-4 → 4
+Both extremely high and low values are detected.
+
+
+Why 3?
+According to statistics:
+About 99.7% of normal data lies within ±3 standard deviations.
+Anything outside this range is rare and suspicious.
+>3 Means:
+Transactions more than 3 standard deviations away from mean.
+These are considered outliers.
+
+
+This code detects outliers (abnormal transactions) using the IQR Method (Interquartile Range).
+It is one of the most common techniques used in:
+Financial analytics
+Fraud detection
+Banking risk analysis
+Exploratory Data Analysis (EDA)
+What is IQR?
+IQR means:
+Interquartile Range
+It measures the spread of the middle 50% of data.
+
+Why IQR Is Important
+IQR helps measure:
+Normal spread of data
+Variability
+Presence of extreme values
+
+
+IQR vs Z-Score
+Method	Best For
+Z-Score	Normally distributed data
+IQR	Skewed/non-normal data
+
+In finance, IQR is often preferred because transaction data is usually skewed.
+
+Why use IQR method?
+The IQR method detects outliers by identifying values outside the normal range of the middle 50% of data. It is useful for detecting suspicious transactions and financial anomalies.
+
+
+
+**************************
+Key Findings from the Heatmap
+1. TransactionAmount and ZScore = 1.0
+
+This is the strongest correlation in the chart.
+
+Interpretation:
+
+ZScore is directly calculated from TransactionAmount.
+
+So:
+
+Higher transaction amounts produce higher Z-scores.
+
+This is expected behavior.
+
+2. AccountBalance vs TransactionAmount = -0.03
+
+Very weak negative correlation.
+
+Interpretation:
+
+Transaction amount has almost no direct relationship with account balance.
+
+Meaning:
+
+Customers with high balances do not always make large transactions.
+3. RiskScore vs AccountBalance = -0.046
+
+Weak negative relationship.
+
+Interpretation:
+
+Higher-risk customers may slightly have lower balances.
+
+But the relationship is very weak.
+
+4. CreditRating vs TransactionAmount = -0.068
+
+Small negative correlation.
+
+Interpretation:
+
+Customers with lower credit ratings may perform slightly larger or riskier transactions.
+
+Again, correlation is weak.
+
+5. TenureMonths vs CreditRating ≈ 0
+
+Almost no relationship.
+
+Interpretation:
+
+Customer tenure does not significantly affect credit rating in this dataset.
+
+
+
+
+
+-------------------------
+T-Test:
+The independent T-test was used to compare average balances between high-volume and low-volume customers. The p-value helps determine whether the observed difference is statistically significant or occurred by chance.
+A T-test is a statistical test used to compare the means of two groups.
+| Output      | Meaning                  |
+| ----------- | ------------------------ |
+| T-Statistic | Difference strength      |
+| P-Value     | Statistical significance |
+
+1. ttest_ind(high_volume, low_volume)
+Purpose
+Performs an:
+Independent Sample T-Test
+because:
+The two customer groups are separate and independent.
+
+2. t_stat
+Meaning
+T-statistic value.
+Measures:
+Difference between group means relative to variability.
+
+
+3. p_value
+Meaning
+
+Probability value.
+
+Used to determine:
+
+Statistical significance
+
+Decision Rule
+P-Value	Interpretation
+< 0.05	Significant difference ✅
+> 0.05	No significant difference ❌
+
+
+
+*******************
+Project Conclusion Statement
+Presentation Discussion
+
+An independent T-test was conducted to compare average balances between high-volume and low-volume customers. The resulting p-value (0.665) was greater than the significance threshold of 0.05, indicating that there is no statistically significant difference between the two groups. This suggests that transaction frequency alone does not strongly impact customer account balances.
+
+Interview Answer
+What does this T-test result indicate?
+
+Since the p-value is greater than 0.05, we conclude that there is no statistically significant difference between the average balances of high-volume and low-volume customers.
+
+What Does Negative Value Mean?
+
+Negative sign means:
+
+The mean average balance of the first group (high_volume) is slightly lower than the second group (low_volume).
+
+But the difference is extremely small.
+
+Since:
+
+-0.433 ≈ close to 0
+
+there is almost no meaningful difference between the groups.
